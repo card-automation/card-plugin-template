@@ -1,0 +1,18 @@
+github_owner:
+    type: str
+    help: "GitHub username or organization that owns this repo"
+
+github_repo:
+    type: str
+    help: "GitHub repository name"
+    default: "{{ github_owner }}-card-access"
+
+plugin_package_name:
+    type: str
+    help: "Python package name"
+    default: "{{ github_repo | replace('-', '_') }}"
+
+plugin_class_name:
+    type: str
+    help: "Plugin setup class name"
+    default: "Load{{ github_owner | title }}Plugin"

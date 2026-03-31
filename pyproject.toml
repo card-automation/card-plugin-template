@@ -1,0 +1,27 @@
+[project]
+name = "{{plugin_package_name | replace('_', '-')}}"
+version = "1.0.0"
+requires-python = ">=3.10"
+dependencies = [
+    "card-automation-server @ git+https://github.com/card-automation/card-server",
+]
+
+[tool.uv]
+override-dependencies = [
+    "pywin32; sys_platform == 'win32'",
+]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["{{plugin_package_name}}*"]
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
