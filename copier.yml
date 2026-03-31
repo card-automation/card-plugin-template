@@ -1,3 +1,5 @@
+_templates_suffix: ""
+
 github_owner:
     type: str
     help: "GitHub username or organization that owns this repo"
